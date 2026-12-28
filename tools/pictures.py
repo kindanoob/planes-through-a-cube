@@ -39,7 +39,7 @@ def weights(name):
         for i in range(M):
             for j in range(M):
                 v = (w[(i * M + j) * M + k] / top) ** .5
-                rgb = [round(255 + (y - 255) * v) for y in (122, 46, 12)]
+                rgb = [round(255 + (y - 255) * v) for y in (8, 64, 129)]
                 out.append(f'<rect x="{x0 + i * c}" y="{32 + j * c}" width="{c}" height="{c}" fill="rgb({rgb[0]},{rgb[1]},{rgb[2]})" stroke="#ddd" stroke-width=".5"/>')
     open(name, "w").write("\n".join(out + ["</svg>\n"]))
 
