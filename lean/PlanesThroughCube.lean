@@ -2,34 +2,67 @@ import PlanesThroughCube.Final
 import PlanesThroughCube.Search
 
 /-!
-# At least `0.5825 n - 9` planes
+# At least `0.6055 n - 36` and at least `0.5825 n - 9` planes
 
 `P n` is the smallest number of planes that together cut every one of the `n³` unit cells of the cube
 `[0,n]³`. All definitions are in `PlanesThroughCube/Statement.lean`.
 -/
 namespace Cube
 
-/-- **Main theorem.** Planes that together cut every cell of `[0,n]³` are at least `0.5825 n - 9` many. -/
-theorem planes_ge (n : ℕ) (planes : Finset Plane) (h : CutAll n planes) :
-    0.5825 * (n : ℝ) - 9 ≤ planes.card := count runAll_true n h
+theorem checked {T : Table} {M total num E Z : ℕ} (h : T.check M total num E Z = true) (hM : 0 < M)
+    (hn : 0 < num) : Checked T num E Z ∧ T.M = M ∧ T.total = total := by
+  unfold Table.check at h
+  rw [Bool.and_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h
+  exact ⟨⟨by omega, hn, h4, h3⟩, h1, h2⟩
 
-/-- The same for the smallest number `P n`. -/
-theorem P_ge (n : ℕ) : 0.5825 * (n : ℝ) - 9 ≤ P n := by
-  obtain ⟨planes, hc, h⟩ := Nat.sInf_mem (s := {K | ∃ planes : Finset Plane, planes.card = K ∧ CutAll n planes})
-    ⟨n, layers n⟩
-  unfold P
+/-- **First limit.** Planes that together cut every cell of `[0,n]³` are at least `0.6055 n - 36` many. -/
+theorem planes_ge (n : ℕ) (planes : Finset Plane) (h : CutAll n planes) :
+    0.6055 * (n : ℝ) - 36 ≤ planes.card := by
+  obtain ⟨H, hM, ht⟩ := checked check32 (by norm_num) (by norm_num)
+  have := count (C := 36) H (by omega) (by omega)
+    (by
+      intro m hm; rw [hM, ht]; push_cast
+      linarith [mul_nonneg (sub_nonneg.2 hm) (sub_nonneg.2 hm)]) n h
+  push_cast at this
+  linarith
+
+/-- **Second limit**, better for small `n`. -/
+theorem planes_ge' (n : ℕ) (planes : Finset Plane) (h : CutAll n planes) :
+    0.5825 * (n : ℝ) - 9 ≤ planes.card := by
+  obtain ⟨H, hM, ht⟩ := checked check8 (by norm_num) (by norm_num)
+  have := count (C := 9) H (by omega) (by omega)
+    (by
+      intro m hm; rw [hM, ht]; push_cast
+      linarith [mul_nonneg (sub_nonneg.2 hm) (sub_nonneg.2 hm)]) n h
+  push_cast at this
+  linarith
+
+/-- The number `P n` belongs to a real set of planes. -/
+theorem P_spec (n : ℕ) : ∃ planes : Finset Plane, planes.card = P n ∧ CutAll n planes :=
+  Nat.sInf_mem (s := {K | ∃ planes : Finset Plane, planes.card = K ∧ CutAll n planes}) ⟨n, layers n⟩
+
+/-- The first limit for the smallest number `P n`. -/
+theorem P_ge (n : ℕ) : 0.6055 * (n : ℝ) - 36 ≤ P n := by
+  obtain ⟨planes, hc, h⟩ := P_spec n
   rw [← hc]; exact planes_ge n planes h
+
+/-- The second limit for the smallest number `P n`. -/
+theorem P_ge' (n : ℕ) : 0.5825 * (n : ℝ) - 9 ≤ P n := by
+  obtain ⟨planes, hc, h⟩ := P_spec n
+  rw [← hc]; exact planes_ge' n planes h
 
 /-- `n` planes are enough. -/
 theorem P_le (n : ℕ) : P n ≤ n := Nat.sInf_le (layers n)
 
 /-- Better than the old limit `n/2` as soon as `n ≥ 110`. -/
 theorem P_gt_half (n : ℕ) (hn : 110 ≤ n) : (n : ℝ) / 2 < P n := by
-  have h := P_ge n
+  have h := P_ge' n
   have : (110 : ℝ) ≤ n := by exact_mod_cast hn
   linarith
 
 end Cube
 
 #print axioms Cube.P_ge
-#print axioms Cube.P_gt_half
+#print axioms Cube.P_ge'
+#print axioms Cube.P_le

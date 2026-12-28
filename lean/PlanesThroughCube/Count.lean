@@ -180,15 +180,24 @@ theorem block_div {m b r : ℕ} (hr : r < m) : (b * m + r) / m = b := by
 /-- The jump of `W` at the wall `k` in the last direction. -/
 def jump (W : ℕ → ℕ → ℕ → ℝ) (p q k : ℕ) : ℝ := W p q k - if k = 0 then 0 else W p q (k - 1)
 
-theorem abel (g z : ℕ → ℝ) (h8 : g 8 = 0) :
-    ∑ k ∈ range 8, g k * (z k - z (k + 1)) =
-      ∑ k ∈ range 9, (g k - if k = 0 then 0 else g (k - 1)) * z k := by
-  simp [sum_range_succ, h8]; ring
+theorem abel {M : ℕ} (g z : ℕ → ℝ) (hM : g M = 0) :
+    ∑ k ∈ range M, g k * (z k - z (k + 1)) =
+      ∑ k ∈ range (M + 1), (g k - if k = 0 then 0 else g (k - 1)) * z k := by
+  have : ∀ N, ∑ k ∈ range N, g k * (z k - z (k + 1)) + g N * z N =
+      ∑ k ∈ range (N + 1), (g k - if k = 0 then 0 else g (k - 1)) * z k := by
+    intro N
+    induction N with
+    | zero => simp
+    | succ N ih =>
+      rw [sum_range_succ _ (N + 1), ← ih, sum_range_succ]
+      simp only [Nat.add_sub_cancel, Nat.succ_ne_zero, ite_false]
+      ring
+  rw [← this M, hM]; ring
 
 /-- Each column of cells holds one cell at the height of the plane. -/
-theorem column {m : ℕ} (g : ℕ → ℝ) (h8 : g 8 = 0) {c : ℝ} (hc : 0 < c) (X : ℝ) :
-    ∑ k ∈ range (8 * m), g (k / m) * ind (c * k < X ∧ X ≤ c * (k + 1)) =
-      ∑ k ∈ range 9, (g k - if k = 0 then 0 else g (k - 1)) * ind (c * (k * m) < X) := by
+theorem column {M m : ℕ} (g : ℕ → ℝ) (h8 : g M = 0) {c : ℝ} (hc : 0 < c) (X : ℝ) :
+    ∑ k ∈ range (M * m), g (k / m) * ind (c * k < X ∧ X ≤ c * (k + 1)) =
+      ∑ k ∈ range (M + 1), (g k - if k = 0 then 0 else g (k - 1)) * ind (c * (k * m) < X) := by
   rw [← abel g (fun k => ind (c * (k * m) < X)) h8, sum_blocks]
   refine sum_congr rfl fun b _ => ?_
   have e : ∀ r ∈ range m, g ((b * m + r) / m) *

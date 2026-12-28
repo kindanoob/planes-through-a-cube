@@ -16,7 +16,7 @@ Before rounding up, the first limit is the better one from n = 1174 on, the seco
 
 Gergely Ambrus, Imre Bárány, Péter Frankl and Dániel Varga asked how many planes are needed in section 6 of [Piercing the chessboard](https://arxiv.org/abs/2111.09702) (2021, [published 2023](https://doi.org/10.1137/21M146048X)). For the number of cuts they state a limit of about 4/9 n for large n. But n/2 also follows from their paper, as explained below, so this is the limit to beat. In searches on 28 December 2026 I found no earlier limit for the cube of the form c·n with c larger than 1/2. A search cannot prove that there is none, so please tell me if you know one.
 
-The result was found and proved with the help of AI. It is a [written proof](PROOF.md) together with a computer calculation. The second limit, 0.5825n − 9, is also [proved in Lean 4](lean/), a program that checks proofs. The first limit, 0.6055n − 36, is not. No mathematician has reviewed the work yet.
+The result was found and proved with the help of AI. It is a [written proof](PROOF.md) together with a computer calculation. Both limits are also [proved in Lean 4](lean/), a program that checks proofs. No mathematician has reviewed the work yet.
 
 ## The old limits
 
@@ -79,9 +79,9 @@ cd ..
 
 On Windows write `-o ../bound2.exe` and `.\bound2`. The last run takes about two minutes on 4 cores.
 
-### 4. The second limit in Lean
+### 4. Both limits in Lean
 
-The folder `lean/` has a proof of the second limit that [Lean 4](https://lean-lang.org/) checks completely. If you have Lean (install it with elan):
+The folder `lean/` has a proof of both limits that [Lean 4](https://lean-lang.org/) checks completely. If you have Lean (install it with elan):
 
 ```
 cd lean
@@ -91,13 +91,16 @@ lake build
 
 What is proved in Lean, for the smallest number P(n) of planes that together cut every small cube:
 
+- **P(n) ≥ 0.6055n − 36 for every n**
 - **P(n) ≥ 0.5825n − 9 for every n**
 - P(n) > n/2 for every n from 110 on, so it is better than n/2
 - P(n) ≤ n
 
-**Not in Lean:** the first limit, 0.6055n − 36, and the older limits by other people.
+`lake build` takes about five minutes on 4 cores, most of it for the first limit.
 
-At the end Lean lists the axioms that the proof uses. Three of them are the usual ones. The fourth comes from `native_decide`: the search over about 78,000 boxes of planes runs as a compiled program, so for this step you trust Lean's compiler, too. Lean's kernel checks everything else, also that the boxes cover all planes. [lean/README.md](lean/README.md) explains the statement line by line.
+**Not in Lean:** the older limits by other people, and that n − 1 cuts are enough.
+
+At the end Lean lists the axioms that the proofs use. For each limit, three of them are the usual ones. The fourth comes from `native_decide`: the search over boxes of planes (about 5.9 million for the first limit) and the finite sums for the rounding error run as a compiled program, so for this step you trust Lean's compiler, too. Lean's kernel checks everything else, also that the boxes cover all planes. [lean/README.md](lean/README.md) explains the statement line by line.
 
 ## What was known before
 
@@ -113,8 +116,8 @@ New here, as far as I know, are the weighted count for the cube with explicit nu
 
 ## Limits
 
-- **No mathematician has reviewed the proof.** For the first limit, the first things to check are Lemma 1 in PROOF.md and whether the programs do what Section 3 says. For the second limit, check that the statement in `lean/PlanesThroughCube/Statement.lean` says what it should.
-- **It is a proof by computer.** The programs check the table of points that you give them. The two programs bound a box in different ways, but they use the same points and the same formula for the weight of a plane. AI wrote both. For the second limit, the Lean proof does not depend on these two programs.
+- **No mathematician has reviewed the proof.** The first thing to check is that the statement in `lean/PlanesThroughCube/Statement.lean` says what it should. If you read the written proof instead, start with Lemma 1 in PROOF.md and with whether the programs do what Section 3 says.
+- **It is a proof by computer.** The programs check the table of points that you give them. The two programs bound a box in different ways, but they use the same points and the same formula for the weight of a plane. AI wrote both. The Lean proof does not depend on these two programs.
 - **The question is not settled.** The true number may be close to n, but I know of no proof. This method gives perhaps 0.61n with more blocks (an estimate), and never more than 0.7536n. That is a limit for the method, not for the number of cuts.
 
 ## Files
@@ -126,7 +129,7 @@ New here, as far as I know, are the weighted count for the cube with explicit nu
 | `check.py` | Exact checks and constants |
 | `bound.cpp` | The calculation for all planes |
 | `second/` | The second program, in Go |
-| `lean/` | The proof of the second limit in Lean 4, with its own README |
+| `lean/` | The proof of both limits in Lean 4, with its own README |
 | `logs/` | The output of the checking programs, and check sums (SHA-256) of the tables and programs |
 | `tools/` | The programs that found the points (need numpy and highspy) and the program that drew the pictures |
 | `.gitattributes` | Tells Git not to change the line ends, so that the check sums also match after `git clone` on Windows |
@@ -137,7 +140,7 @@ New here, as far as I know, are the weighted count for the cube with explicit nu
 - **Gergely Ambrus, Imre Bárány, Péter Frankl and Dániel Varga** asked the question for the cube, found the exact number for touching in every dimension, which gives the limit n/2, and used weights on the flat board.
 - **Imre Bárány and Péter Frankl** worked out how one plane cuts the small cubes. **Keith Ball** proved the plank theorem.
 - **Ivan Matić, Radoš Radoičić and Dániel Varga** developed the weighted count on the flat board further, and Varga showed almost exactly how far it can go.
-- **AI systems.** Claude (Anthropic) had the idea to use weights on the cube, found the points, and wrote the proof, the programs and these texts. OpenAI Codex contributed the exact count, which improved our first limit 0.605n − 162 to 0.6055n − 85, the method of `bound.cpp`, the remark P(n) > n/2 and the limits of the method, and checked the proof. For version 1.1, Codex had the idea for a smaller error: not all jumps of the points can have their worst effect at the same time. Claude worked this out, which gave 0.6055n − 36, and Codex checked it. For version 1.2, Claude wrote the Lean proof.
+- **AI systems.** Claude (Anthropic) had the idea to use weights on the cube, found the points, and wrote the proof, the programs and these texts. OpenAI Codex contributed the exact count, which improved our first limit 0.605n − 162 to 0.6055n − 85, the method of `bound.cpp`, the remark P(n) > n/2 and the limits of the method, and checked the proof. For version 1.1, Codex had the idea for a smaller error: not all jumps of the points can have their worst effect at the same time. Claude worked this out, which gave 0.6055n − 36, and Codex checked it. For versions 1.2 and 1.3, Claude wrote the Lean proofs.
 - **Evgenii Pavlov** (author) chose the problem, directed the work and decided what to publish.
 
 Author: Evgenii Pavlov
