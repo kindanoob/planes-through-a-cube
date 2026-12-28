@@ -1,0 +1,7 @@
+$ ./bound2 weights-32.txt 0.6055
+weights-32.txt, claim 6055/10000: sum of the weights 20813351392, 16848 terms, 5796489 boxes tested, 2862879 passed, 119883 outside, none left: PROVED
+(exit status 0)
+
+$ ./bound2 weights-8.txt 0.5825
+weights-8.txt, claim 5825/10000: sum of the weights 313375792, 448 terms, 42351 boxes tested, 29715 passed, 32073 outside, none left: PROVED
+(exit status 0)

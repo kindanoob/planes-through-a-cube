@@ -1,0 +1,27 @@
+$ python check.py weights-32.txt 0.6055
+weights-32.txt: SHA-256 b975b10c5c957d6d4ee393e60f084cf0b6305ba4808155b9a73b4fd7044b270e
+symmetric: yes.  I = 0.6057483  L = I/theta = 1.0004100  U = 1161.9100  A = 108.8844  B = 871.0753
+C = 13772587275131279/162604307750000 = 84.70001
+IF bound and bound2 prove the claim 0.6055: P(n) >= 0.6055 n - 85 for every n >= 1
+   and P(1000) >= 541
+   and P(10000) >= 5981
+20 random planes: G is at most 0.9947 of the limit
+8 random planes on the board n = 32: lowest corners give exactly the weight; weight - n^2 G is at most 6.14, allowed 4357.16
+8 random planes on the board n = 64: lowest corners give exactly the weight; weight - n^2 G is at most 29.94, allowed 7842.89
+8 random planes on the board n = 96: lowest corners give exactly the weight; weight - n^2 G is at most 9.35, allowed 11328.62
+ALL SAMPLE CHECKS PASSED
+(exit status 0)
+
+$ python check.py weights-8.txt 0.5825
+weights-8.txt: SHA-256 42021e4f5fad16295c5bcc8adb5cd6878e0badb761598cf188d9a4dc9b2a1dab
+symmetric: yes.  I = 0.5837079  L = I/theta = 1.0020736  U = 34.6217  A = 12.9563  B = 25.9125
+C = 4553555212627/391719740000 = 11.62452
+IF bound and bound2 prove the claim 0.5825: P(n) >= 0.5825 n - 12 for every n >= 1
+   and P(1000) >= 576
+   and P(10000) >= 5818
+20 random planes: G is at most 0.9654 of the limit
+8 random planes on the board n = 8: lowest corners give exactly the weight; weight - n^2 G is at most 5.23, allowed 129.83
+8 random planes on the board n = 16: lowest corners give exactly the weight; weight - n^2 G is at most 9.95, allowed 233.70
+8 random planes on the board n = 24: lowest corners give exactly the weight; weight - n^2 G is at most 1.63, allowed 337.56
+ALL SAMPLE CHECKS PASSED
+(exit status 0)

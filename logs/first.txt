@@ -1,0 +1,7 @@
+$ ./bound weights-32.txt 0.6055
+weights-32.txt, claim 6055/10000: sum of the weights 20813351392, 5016323 cubes tested, 4366081 passed, 234765 outside, smallest half side 1/262144, none left: PROVED
+(exit status 0)
+
+$ ./bound weights-8.txt 0.5825
+weights-8.txt, claim 5825/10000: sum of the weights 313375792, 45978 cubes tested, 41930 passed, 35558 outside, smallest half side 64/262144, none left: PROVED
+(exit status 0)
