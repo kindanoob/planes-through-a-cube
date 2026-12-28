@@ -1,0 +1,2 @@
+# keep the files byte for byte, so that the check sums in logs/sha256.txt also match on Windows
+* -text
