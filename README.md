@@ -115,7 +115,7 @@ New here, as far as I know, are the weighted count for the cube with an exact er
 - **Gergely Ambrus, Imre Bárány, Péter Frankl and Dániel Varga** asked the question for the cube, found the exact number for touching in every dimension, which gives the limit n/2, and used weights on the flat board.
 - **Imre Bárány and Péter Frankl** worked out how one plane cuts the small cubes. **Keith Ball** proved the plank theorem.
 - **Ivan Matić, Radoš Radoičić and Dániel Varga** developed the weighted count on the flat board further, and Varga showed almost exactly how far it can go.
-- - **AI systems.** Claude (Anthropic) had the idea to use weights on the cube, found the points, and wrote the proof, the programs and these texts. OpenAI Codex contributed the exact count, which improved our first limit 0.605n − 162 to 0.6055n − 85, the method of `bound.cpp`, the remark P(n) > n/2 and the limits of the method, and checked the proof.
+- **AI systems.** Claude (Anthropic) had the idea to use weights on the cube, found the points, and wrote the proof, the programs and these texts. OpenAI Codex contributed the exact count, which improved our first limit 0.605n − 162 to 0.6055n − 85, the method of `bound.cpp`, the remark P(n) > n/2 and the limits of the method, and checked the proof.
 - **Evgenii Pavlov** (author) chose the problem, directed the work and decided what to publish.
 
 Author: Evgenii Pavlov
