@@ -14,7 +14,7 @@ Before rounding up, the first limit is the better one from n = 3174 on, the seco
 
 Gergely Ambrus, Imre Bárány, Péter Frankl and Dániel Varga asked how many planes are needed in section 6 of [Piercing the chessboard](https://arxiv.org/abs/2111.09702) (2021, [published 2023](https://doi.org/10.1137/21M146048X)). For the number of cuts they state a limit of about 4/9 n for large n. But n/2 also follows from their paper, as explained below, so this is the limit to beat. In searches on 28 December 2026 I found no earlier limit for the cube of the form c·n with c larger than 1/2. A search cannot prove that there is none, so please tell me if you know one.
 
-The result was found and proved with the help of AI. It is a [written proof](PROOF.md) together with a computer calculation. Outside AI reviews improved it and checked it. No mathematician has reviewed it yet.
+The result was found and proved with the help of AI. It is a [written proof](PROOF.md) together with a computer calculation. No mathematician has reviewed it yet.
 
 ## The old limits
 
@@ -113,8 +113,7 @@ New here, as far as I know, are the weighted count for the cube with an exact er
 - **Gergely Ambrus, Imre Bárány, Péter Frankl and Dániel Varga** asked the question for the cube, found the exact number for touching in every dimension, which gives the limit n/2, and used weights on the flat board.
 - **Imre Bárány and Péter Frankl** worked out how one plane cuts the small cubes. **Keith Ball** proved the plank theorem.
 - **Ivan Matić, Radoš Radoičić and Dániel Varga** developed the weighted count on the flat board further, and Varga showed almost exactly how far it can go.
-- **Claude** (Anthropic's AI model) had the idea to use weights on the cube, found the points, wrote the proof, the programs and these texts.
-- **Outside AI reviews** (28 December 2026). The first one contributed the exact count, the method of `bound.cpp`, the remark P(n) > n/2 and the limits of the method, and so improved the result from 0.605n − 162 to 0.6055n − 85. Two later ones checked the proof and tested the result with their own programs.
-- **Evgenii Pavlov** (author) chose the problem, directed the work, ran the outside reviews and decided what to publish.
+- **AI systems.** Claude (Anthropic) had the idea to use weights on the cube, found the points, and wrote the proof, the programs and these texts. OpenAI Codex contributed the exact count, the method of `bound.cpp`, the remark P(n) > n/2 and the limits of the method, and checked the proof.
+- **Evgenii Pavlov** (author) chose the problem, directed the work and decided what to publish.
 
 Author: Evgenii Pavlov
