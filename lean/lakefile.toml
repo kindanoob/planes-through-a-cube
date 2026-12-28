@@ -1,0 +1,15 @@
+name = "PlanesThroughCube"
+defaultTargets = ["PlanesThroughCube"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "PlanesThroughCube"
+
+# The search runs as compiled code, so it is a library of its own.
+[[lean_lib]]
+name = "CubeCheck"
+precompileModules = true
