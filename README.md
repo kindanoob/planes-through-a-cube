@@ -1,5 +1,7 @@
 # How many planes cut every small cube?
 
+[![DOI](https://zenodo.org/badge/github/1515102285.svg)](https://doi.org/10.5281/zenodo.25717794)
+
 Take a big cube of cheese, marked as n × n × n small cubes. You cut it with straight cuts (planes). The pieces stay where they are. Every small cube must be cut somewhere through its inside. How many cuts do you need?
 
 n − 1 cuts are enough if n is at least 3. Is it possible with far fewer? This repository shows a limit: **you need at least 0.6055n − 85 cuts, and also at least 0.5825n − 12 cuts, for every n.**
