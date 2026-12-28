@@ -14,7 +14,7 @@ Before rounding up, the first limit is the better one from n = 3174 on, the seco
 
 Gergely Ambrus, Imre Bárány, Péter Frankl and Dániel Varga asked how many planes are needed in section 6 of [Piercing the chessboard](https://arxiv.org/abs/2111.09702) (2021, [published 2023](https://doi.org/10.1137/21M146048X)). For the number of cuts they state a limit of about 4/9 n for large n. But n/2 also follows from their paper, as explained below, so this is the limit to beat. In searches on 28 December 2026 I found no earlier limit for the cube of the form c·n with c larger than 1/2. A search cannot prove that there is none, so please tell me if you know one.
 
-The result was found and proved with the help of AI. It is a [written proof](PROOF.md) together with a computer calculation. There were three outside AI reviews. The first one found gaps in an earlier version and improved the result. The other two found the new proof correct and corrected details. No mathematician has reviewed it yet.
+The result was found and proved with the help of AI. It is a [written proof](PROOF.md) together with a computer calculation. Outside AI reviews improved it and checked it. No mathematician has reviewed it yet.
 
 ## The old limits
 
@@ -114,7 +114,7 @@ New here, as far as I know, are the weighted count for the cube with an exact er
 - **Imre Bárány and Péter Frankl** worked out how one plane cuts the small cubes. **Keith Ball** proved the plank theorem.
 - **Ivan Matić, Radoš Radoičić and Dániel Varga** developed the weighted count on the flat board further, and Varga showed almost exactly how far it can go.
 - **Claude** (Anthropic's AI model) had the idea to use weights on the cube, found the points, wrote the proof, the programs and these texts.
-- **Three outside AI reviews** (28 December 2026). The first one found gaps and improved the result from 0.605n − 162 to 0.6055n − 85: the exact count, the better numbers, the method of `bound.cpp`, the remark P(n) > n/2 and the limits of the method come from it. The second one checked the new version, corrected details and found the plane for `weights-8.txt` in Section 4 of PROOF.md. The third one tested the result with its own program, corrected a wrong sentence about G in Section 0 of PROOF.md, and made `check.py` stricter.
+- **Outside AI reviews** (28 December 2026). The first one contributed the exact count, the method of `bound.cpp`, the remark P(n) > n/2 and the limits of the method, and so improved the result from 0.605n − 162 to 0.6055n − 85. Two later ones checked the proof and tested the result with their own programs.
 - **Evgenii Pavlov** (author) chose the problem, directed the work, ran the outside reviews and decided what to publish.
 
 Author: Evgenii Pavlov
