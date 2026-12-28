@@ -4,15 +4,15 @@
 
 Take a big cube of cheese, marked as n × n × n small cubes. You cut it with straight cuts (planes). The pieces stay where they are. Every small cube must be cut somewhere through its inside. How many cuts do you need?
 
-n − 1 cuts are enough if n is at least 3. Is it possible with far fewer? This repository proves a new lower limit: **you need at least 0.6055n − 85 cuts, and also at least 0.5825n − 12 cuts, for every n.** For large n, this improves the best limit I could find, which was about 0.5n. The true number is still unknown.
+n − 1 cuts are enough if n is at least 3. Is it possible with far fewer? This repository proves a new lower limit: **you need at least 0.6055n − 36 cuts, and also at least 0.5825n − 9 cuts, for every n.** For large n, this improves the best limit I could find, which was about 0.5n. The true number is still unknown.
 
 | n | From Ball's theorem: at least | Now: at least | Enough |
 |---|---|---|---|
-| 1,000 | 501 | **576** | 999 |
-| 10,000 | 5,001 | **5,981** | 9,999 |
+| 1,000 | 501 | **584** | 999 |
+| 10,000 | 5,001 | **6,029** | 9,999 |
 | very large | about 0.5 n | **about 0.6055 n** | n − 1 |
 
-Before rounding up, the first limit is the better one from n = 3174 on, the second one below that. For every n from 157 on, the second one is better than the old limit. (The numbers 576 and 5,981 use a slightly sharper form of the same proof, formula (2) in PROOF.md: 576 comes from the second limit, 5,981 from the first one.)
+Before rounding up, the first limit is the better one from n = 1174 on, the second one below that. For every n from 121 on, the second one is better than the old limit, which is n/2 rounded down, plus 1. (The numbers 584 and 6,029 use a slightly sharper form of the first limit: formula (2) in PROOF.md for 992 and 9,984, the nearest multiples of 32 below.)
 
 Gergely Ambrus, Imre Bárány, Péter Frankl and Dániel Varga asked how many planes are needed in section 6 of [Piercing the chessboard](https://arxiv.org/abs/2111.09702) (2021, [published 2023](https://doi.org/10.1137/21M146048X)). For the number of cuts they state a limit of about 4/9 n for large n. But n/2 also follows from their paper, as explained below, so this is the limit to beat. In searches on 28 December 2026 I found no earlier limit for the cube of the form c·n with c larger than 1/2. A search cannot prove that there is none, so please tell me if you know one.
 
@@ -42,7 +42,7 @@ A computer found good points. That is not the proof. The proof is that **no** pl
 
 ## Check it yourself
 
-### 1. The exact numbers, in seconds
+### 1. The exact numbers, in less than a minute
 
 You need Python 3.6 or newer and nothing else. In this folder:
 
@@ -51,7 +51,7 @@ python check.py weights-32.txt 0.6055
 python check.py weights-8.txt 0.5825
 ```
 
-This prints the SHA-256 check sum of the file, which you can compare with `logs/sha256.txt`. It checks the symmetry of the points, computes the constants (about 84.70 and 11.62, rounded up to 85 and 12 above) with exact fractions, and tests the steps of the proof with some planes, most of them random. Each command ends with `ALL SAMPLE CHECKS PASSED`. This is only a test with samples, so it does not prove the limits. The next step covers all planes.
+This prints the SHA-256 check sum of the file, which you can compare with `logs/sha256.txt`. It checks the symmetry of the points, computes the constants (about 35.84 and 8.09, rounded up to 36 and 9 above) with exact fractions, and tests the steps of the proof with some planes, most of them random. Claims that are a little too high, like 0.6056 for the first file, fail. Each command ends with `ALL SAMPLE CHECKS PASSED`. This is only a test with samples, so it does not prove the limits. The next step covers all planes.
 
 ### 2. All planes
 
@@ -83,13 +83,13 @@ On Windows write `-o ../bound2.exe` and `.\bound2`. The last run takes about two
 
 - **Bárány and Frankl** proved in [How (not) to cut your cheese](https://doi.org/10.1080/00029890.2021.1901463) (2021) that one plane cuts at most 9/4 n² + 2n + 1 small cubes. The paper asks how many lines cut all squares of a flat n × n board. Their paper [Cells in the box and a hyperplane](https://doi.org/10.4171/JEMS/1252) (2023) studies one plane in every dimension. The section of the cube behind the number 9/4 goes back to work on sections of cubes, see [Aliev](https://arxiv.org/abs/2004.00873).
 - **Tyler B. Hughes** ([hexagon:2612.00068](https://hexagonmath.org/2612.00068v1), December 2026) gives the exact number for one plane: ⌊(9n² + 4n − 17)/4⌋ for n ≥ 3, checked with the proof program Lean and not refereed yet. For the number of planes, simple counting still gives only about 4/9 n.
-- **The flat board** is older than these papers. T. Keller asked the question in 1980 (Problem E2862, *American Mathematical Monthly* 87) and gave a way to cut all squares with n − 1 lines. Eyal Ackerman and Rom Pinchasi (*Discrete Mathematics* 313, 2013) heard it from the student Lapid Harel, who asked it independently in 2012. They proved that exactly ⌈2n/3⌉ staircase walks are needed to cover the board. The squares that a line cuts lie on such a walk, so at least ⌈2n/3⌉ lines are needed, too. [Giedrius Alkauskas](https://arxiv.org/abs/2611.12329) (November 2026) tells this history and proves that n − 1 lines are needed if all slopes are at most −1 or between 0 and 1.
+- **The flat board** is older than these papers. T. Keller asked the question in 1980 (Problem E2862, *American Mathematical Monthly* 87) and gave a way to cut all squares with n − 1 lines. Eyal Ackerman and Rom Pinchasi (*Discrete Mathematics* 313, 2013) heard it from the student Lapid Harel, who asked it independently in 2012. They proved that exactly ⌈2n/3⌉ staircase walks are needed to cover the board. The squares that a line cuts lie on such a walk, so at least ⌈2n/3⌉ lines are needed, too. [Giedrius Alkauskas](https://arxiv.org/abs/2611.12329) (November 2026) tells this history and proves that n − 1 lines are needed if every slope is at most −1, or larger than 0 and at most 1.
 - **Ambrus, Bárány, Frankl and Varga** ([Piercing the chessboard](https://arxiv.org/abs/2111.09702), 2021) proved for the flat board that at least 0.7n lines are needed if n is large, with a weighted count, and that n − 1 lines are enough for n ≥ 3. In section 6 they turn to three and more dimensions. For cutting the cube they give a limit of about 4/9 n for large n. For touching they show that exactly ⌈n/2⌉ planes are needed, in every dimension. The limit ⌈n/2⌉ then also holds for cutting.
 - **Keith Ball** proved the plank theorem behind the limit n/2 (The plank problem for symmetric bodies, *Inventiones Mathematicae* 104, 1991).
 - **Matić and Radoičić** ([arXiv 2611.19816](https://arxiv.org/abs/2611.19816), November 2026) improved the flat board to about 0.752n for large n, with a computer (preprint, not refereed yet).
 - **Varga** ([hexagon:2612.08161](https://hexagonmath.org/2612.08161v1), 26 December 2026) improved it to about 0.75354n for large n, with a computer, and proved that weights alone cannot give more than 0.75355n there (preprint, not refereed yet). The same limit holds for this method on the cube.
 
-New here, as far as I know, are the weighted count for the cube with an exact error term, the limits 0.6055n − 85 and 0.5825n − 12, and the calculation that covers all planes. Weighted counting itself is not new.
+New here, as far as I know, are the weighted count for the cube with explicit numbers for the error, the limits 0.6055n − 36 and 0.5825n − 9, and the calculation that covers all planes. Weighted counting itself is not new.
 
 ## Limits
 
@@ -108,6 +108,7 @@ New here, as far as I know, are the weighted count for the cube with an exact er
 | `second/` | The second program, in Go |
 | `logs/` | The output of the checking programs, and check sums (SHA-256) of the tables and programs |
 | `tools/` | The programs that found the points (need numpy and highspy) and the program that drew the pictures |
+| `.gitattributes` | Tells Git not to change the line ends, so that the check sums also match after `git clone` on Windows |
 | `LICENSE` | MIT licence: anyone may reuse the files if they keep the notice |
 
 ## Credits
@@ -115,7 +116,7 @@ New here, as far as I know, are the weighted count for the cube with an exact er
 - **Gergely Ambrus, Imre Bárány, Péter Frankl and Dániel Varga** asked the question for the cube, found the exact number for touching in every dimension, which gives the limit n/2, and used weights on the flat board.
 - **Imre Bárány and Péter Frankl** worked out how one plane cuts the small cubes. **Keith Ball** proved the plank theorem.
 - **Ivan Matić, Radoš Radoičić and Dániel Varga** developed the weighted count on the flat board further, and Varga showed almost exactly how far it can go.
-- **AI systems.** Claude (Anthropic) had the idea to use weights on the cube, found the points, and wrote the proof, the programs and these texts. OpenAI Codex contributed the exact count, which improved our first limit 0.605n − 162 to 0.6055n − 85, the method of `bound.cpp`, the remark P(n) > n/2 and the limits of the method, and checked the proof.
+- **AI systems.** Claude (Anthropic) had the idea to use weights on the cube, found the points, and wrote the proof, the programs and these texts. OpenAI Codex contributed the exact count, which improved our first limit 0.605n − 162 to 0.6055n − 85, the method of `bound.cpp`, the remark P(n) > n/2 and the limits of the method, and checked the proof. For version 1.1, Codex had the idea for a smaller error: not all jumps of the points can have their worst effect at the same time. Claude worked this out, which gave 0.6055n − 36, and Codex checked it.
 - **Evgenii Pavlov** (author) chose the problem, directed the work and decided what to publish.
 
 Author: Evgenii Pavlov

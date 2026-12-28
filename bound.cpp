@@ -1,5 +1,5 @@
 // Proves  G(a,b,t) <= I/theta  for all planes z = t-ax-by with 0<=a<=b<=1, a+b>=1/M, 0<=t<=(1+a+b)/2.   See PROOF.md, Section 3.
-// Only whole numbers, no floating point.  Where a division is not exact, it is rounded in the safe direction.  The way to bound a box is due to the outside review of 28 December 2026.
+// Only whole numbers, no floating point.  Where a division is not exact, it is rounded in the safe direction.  The way to bound a box is due to OpenAI Codex.
 //   g++ -std=c++17 -O3 -fopenmp -o bound bound.cpp        (needs __int128 and OpenMP; with -ftrapv it stops if a signed sum or product overflows)
 //   ./bound weights-32.txt 0.6055
 #include <algorithm>

@@ -1,12 +1,12 @@
-# Proof: at least 0.6055n − 85 planes
+# Proof: at least 0.6055n − 36 planes
 
 Cut the cube [0,n]³ into n³ unit cells, where n is a positive integer. A plane *cuts* a cell if it meets the interior of the cell. Let P(n) be the smallest number of planes that together cut every cell.
 
 > **Theorem.** For every n ≥ 1,
-> (a) P(n) ≥ 0.6055 n − 85,
-> (b) P(n) ≥ 0.5825 n − 12.
+> (a) P(n) ≥ 0.6055 n − 36,
+> (b) P(n) ≥ 0.5825 n − 9.
 
-(b) is better for n ≤ 3173, (a) is better for n ≥ 3174. Both have the same proof with different tables of weights. The proof has three parts: a weighted count with an explicit error (Section 1), the theorem from one inequality (Section 2), and the inequality itself, which a computer checks for all planes at once with whole numbers only (Section 3).
+(b) is better for n ≤ 1173, (a) is better for n ≥ 1174. Both have the same proof with different tables of weights. The proof has three parts: a weighted count with an explicit error (Section 1), the theorem from one inequality (Section 2), and the inequality itself, which a computer checks for all planes at once with whole numbers only (Section 3).
 
 **The idea.** One plane can cut about 9/4 n² cells, so about 4/9 n planes are needed at least. (A better known bound is n/2. It follows from Ball's plank theorem, see README.md.) A plane that cuts so many cells runs near the middle of the cube, and many cells near the surface are far away from it. (This is only a picture that explains the choice. The proof does not use it.) So we give each cell a weight, with more weight near the surface, and keep the largest weight that one plane can get small compared with the total. Then we divide the total weight by the largest weight that one plane can get.
 
@@ -22,17 +22,36 @@ Lemma 1 shows that n² G(a,b,T/n) is the main part of an upper bound for the wei
 
 **Lemma 1.** Let n be a multiple of M. Give each unit cell of [0,n]³ the value of f in the block that contains the interior of the cell after shrinking by the factor n. Let S be the supremum of G(a,b,t) over 0 < a, b < 1 and all t. Then the cells that one plane cuts have together a weight of at most
 
-n² S + 3nU/M + 3U/4.
+n² S + (n/M) E₁ + E₀.
 
-Here U is defined by the jumps of f in the direction z: let J(i,j,k) be the value of f on block (i,j,k) minus the value on block (i,j,k−1), for 0 ≤ i, j < M and 0 ≤ k ≤ M, where blocks outside the cube count as 0. Then
+Here E₁ and E₀ are two numbers that come from the jumps of f. They are defined now.
 
-U = Σₖ Σᵢ maxⱼ max(J(i,j,k), 0).
+**The numbers E₁ and E₀.** Let J(i,j,k) be the value of f on block (i,j,k) minus the value on block (i,j,k−1), for 0 ≤ i, j < M and 0 ≤ k ≤ M, where blocks outside the cube count as 0. This is the jump of f in the direction z. Let also J(i,j,k) = 0 if i or j is −1 or M. By the symmetry z → 1 − z we have J(i,j,k) = −J(i,j,M−k).
 
-By the symmetry z → 1 − z we have J(i,j,k) = −J(i,j,M−k). So U stays the same if J is replaced by −J in this formula. By the symmetry x ↔ y it stays the same if i and j change places.
+Take a number d > 0 that is not rational, and a real number p. The M + 1 numbers p, p − d, p − 2d, …, p − Md are the steps of a *ladder*. The step p − kd lies in *column* c if c < p − kd < c + 1. We only look at ladders without whole numbers among the steps. Now let g(r,k,c) be numbers for some rows r, for 0 ≤ k ≤ M and for the columns 0 ≤ c < M. For every row take the ladder that collects the most, and add up over the rows:
+
+[g](d) = Σᵣ max over p of Σₖ g(r, k, column of p − kd),
+
+where steps outside the columns 0, …, M − 1 count as 0. We need this for three choices of g:
+
+| name | g(r,k,c) | rows r |
+|---|---|---|
+| F(d) | \|J(c,r,k)\| | 0, …, M − 1 |
+| K(d) | the largest of J(c,r,k), −J(c,r−1,k) and 0 | 0, …, M |
+| H(d) | the larger one of J(r,c,k) − J(r−1,c,k) and 0 | 0, …, M |
+
+Now let
+
+E₁ = ½ · sup [ F(1/β₁) + F(β₁) + F(β₂) ],
+E₀ = ½ · sup [ (K − F)(1/β₁) + (K − F)(β₁) + (K − F)(β₂) ] + ⅛ · [ 2 · sup H(d) over d > 1, plus sup H(d) over d < 1 ],
+
+where the first two suprema are over all β₁, β₂ that are not rational with 0 < β₂ < β₁ < 1.
+
+**These are finite calculations.** Which columns the steps can have at the same time depends only on the order of the numbers i + kd with 0 ≤ i, k ≤ M. This order can change only at a d with i + kd = i′ + k′d, so at a fraction d = (i − i′)/(k′ − k) with numerator and denominator at most M. So F, K and H do not change as long as d (or 1/d if d > 1) stays between two neighbouring fractions of the Farey sequence of order M, the list of all fractions from 0 to 1 with denominators up to M. `check.py` tries one d in each of these gaps, 324 for M = 32 and 22 for M = 8. This d is a fraction, but the order of the numbers i + kd is the same as for the d in this gap that are not rational. For each d the program lets p run over all values, with whole numbers only.
 
 ## 1. Proof of Lemma 1
 
-**The plane.** If the plane cuts no cell, there is nothing to show. Permute the coordinates so that the last coefficient of the plane is the largest in absolute value, and reflect x or y or both if needed. This does not change the weights. So the plane is z = T − ax − by with 0 ≤ a, b ≤ 1. It cuts the cell with lowest corner (i,j,k) exactly if ai + bj + k < T < ai + bj + k + 1 + a + b. These are finitely many strict inequalities, so they stay true if a, b and T change a little. So we may assume 0 < a, b < 1 and that the plane contains no point with three integer coordinates: first choose a and b, then T outside the countable set of all numbers ai + bj + k. We may also assume that (T − ai − k)/b and (T − bj − k)/a are never integers for integers i, j, k, which says the same. The plane may cut more cells than before, and their weights are ≥ 0.
+**The plane.** If the plane cuts no cell, there is nothing to show. Permute the coordinates so that the last coefficient of the plane is the largest in absolute value, and reflect x or y or both if needed. This does not change the weights. So the plane is z = T − ax − by with 0 ≤ a, b ≤ 1. It cuts the cell with lowest corner (i,j,k) exactly if ai + bj + k < T < ai + bj + k + 1 + a + b. These are finitely many strict inequalities, so they stay true if a, b and T change a little. So we may assume 0 < a, b < 1 and that the plane contains no point with three integer coordinates: first choose a and b, then T outside the countable set of all numbers ai + bj + k. We may also assume that (T − ai − k)/b and (T − bj − k)/a are never integers for integers i, j, k, which says the same, and that a, b and a/b are not rational. The plane may cut more cells than before, and their weights are ≥ 0.
 
 **Faces.** For a cell that is cut, the plane meets the closed cell in a convex polygon, which we call its face. A corner of a face lies on an edge of the cell, and not at an end of the edge. So exactly two of its three coordinates are integers. (All cells count here, also those at the surface of the big cube.)
 
@@ -48,12 +67,26 @@ weight of the cells that the plane cuts = W₁ + W₂ + W₃. (1)
 
 **Both directions.** (1) also holds for −ℓ instead of ℓ, and then the fixed corner is the opposite one in all three types. So the weight is also the mean of both. Let W̄₁ be the mean of W₁ for ℓ and for −ℓ.
 
-**Comparison with the integral.** Let m = n/M. Then the blocks of the big cube have side m. For a wall z = km let D = D(k) be the half-plane ax + by < T − km, that is, the points over which the plane is above the wall. Exchange x and y if needed, so that a ≥ b in this step. Let B(i,j) be the square of side m under the block column (i,j). A square Q always belongs to the column that contains its interior, even if the corner c(Q) lies on a wall between two columns. The corner only gives the height. As f is the sum of its jumps in every column (for the integral: except on a set of area 0),
+**Comparison with the integral.** Let m = n/M. Then the blocks of the big cube have side m. We treat the three types together. The weights do not change if the coordinates are permuted. So for each type we name the coordinates u, v, w, where w is the one that is not an integer at the lowest corner, and write the plane as
 
-W̄₁ = Σ J(i,j,k) · N(i,j,k), where N(i,j,k) is the mean, over the two opposite corners, of the number of unit squares Q in B(i,j) with c(Q) in D(k),
-n² ∬ f(x, y, T/n − ax − by) dx dy = Σ J(i,j,k) · A(i,j,k), where A(i,j,k) is the area of D(k) ∩ B(i,j).
+c₁u + c₂v + cw = T with c₁ > c₂ > 0.
 
-Fix i and k. For a height y let s(y) be the length of the part of D on this height between x = im and x = (i+1)m. It is the left part of the row, and s(y) is the number (T − km − by)/a − im, cut off at 0 and at m. In a row of unit squares between the heights y₀ and y₀ + 1 let s₀ = s(y₀) and s₁ = s(y₀ + 1). If s₀ or s₁ is not 0 or m, it is not an integer. The number of squares of the row with the corner c(Q) in D is
+Let β₁ be the larger one and β₂ the smaller one of a and b. The three coefficients are 1 > β₁ > β₂. So the three types are
+
+| c | c₁ | c₂ | c/c₁ | c/c₂ |
+|---|---|---|---|---|
+| 1 | β₁ | β₂ | 1/β₁ | 1/β₂ |
+| β₁ | 1 | β₂ | β₁ | β₁/β₂ |
+| β₂ | 1 | β₁ | β₂ | β₂/β₁ |
+
+For a wall w = km let D = D(k) be the half-plane c₁u + c₂v < T − ckm, that is, the points over which the plane is above the wall. Let B(i,j) be the square of side m under the block column (i,j). A square Q always belongs to the column that contains its interior, even if the corner c(Q) lies on a wall between two columns. The corner only gives the height. As f is the sum of its jumps in every column (for the integral: except on a set of area 0),
+
+W̄ = Σ J(i,j,k) · N(i,j,k), where N(i,j,k) is the mean, over the two opposite corners, of the number of unit squares Q in B(i,j) with c(Q) in D(k),
+𝓘 = Σ J(i,j,k) · A(i,j,k), where A(i,j,k) is the area of D(k) ∩ B(i,j).
+
+Here W̄ is the mean weight of the type for ℓ and −ℓ, and 𝓘 is the integral of f over the plane (in the big cube) with respect to du dv.
+
+Fix k. At the height v the half-plane D(k) is everything to the left of its *end* u = eₖ(v) = (T − ckm − c₂v)/c₁. For a column i let s(v) be the length of the part of D(k) at this height between u = im and u = (i+1)m. This is eₖ(v) − im, cut off at 0 and at m. In a row of unit squares between the heights v₀ and v₀ + 1 let s₀ = s(v₀) and s₁ = s(v₀ + 1). If s₀ or s₁ is not 0 or m, it is not an integer. The number of squares of the row with the corner c(Q) in D is
 
 | lower left | upper right | lower right | upper left |
 |---|---|---|---|
@@ -61,15 +94,25 @@ Fix i and k. For a height y let s(y) be the length of the part of D on this heig
 
 So the mean over two opposite corners is half of (one of s₀, s₁ rounded up plus the other one rounded down). We compare it with (s₀ + s₁)/2, and this with the area.
 
-*Step 1: rounding.* Rounding up adds at most 1/2 after taking the mean, rounding down takes away at most 1/2, and nothing happens if s is 0 or m. For fixed j, k and one height, only one of the M blocks in the row can have s strictly between 0 and m, because D has only one end there. There are m heights. So for fixed j and k the numbers added by rounding up have a sum of at most m/2 over all i, and in N·J they cost at most Σₖ Σⱼ maxᵢ max(J,0) · m/2 = mU/2. The numbers taken away cost at most the same with −J. Together at most mU.
+*Step 1: rounding.* Look at one height v that is an integer, 0 ≤ v ≤ n. For each k only the column that contains the end eₖ(v) has an s strictly between 0 and m, so only this column is rounded. (An end outside [0,n] lies in no column and costs nothing.) The ends for k = 0, …, M have equal distances: eₖ(v)/m = p − kd with p = e₀(v)/m and d = c/c₁. So they are the steps of a ladder, and this is why not every wall can have its worst jump at the same time.
 
-*Step 2: mean against area.* The area in the row is the integral of s from y₀ to y₀ + 1. If s changes its slope by σ at the height y₀ + v with 0 < v < 1, then the mean (s₀ + s₁)/2 is larger than the integral by σ v(1 − v)/2 because of this change. This is at most |σ|/8 in absolute value. For fixed i and k, s changes its slope at most twice in the whole column of all j: by −b/a when it drops below m, and by +b/a when it reaches 0. Both are at most 1 in absolute value, as a ≥ b. So the positive change costs at most Σₖ Σᵢ maxⱼ max(J,0) / 8 = U/8 and the negative one at most the same with −J. Together at most U/4.
+Take first the case that s₀ is rounded up and s₁ down. Let φ be the part of eₖ(v) after the decimal point, 0 < φ < 1. Rounding up adds 1 − φ, rounding down takes away φ.
+- If v lies inside a row j of blocks, jm < v < (j+1)m, then it is the lower height of one row of squares and the upper height of another one, both in B(i,j). Together they change the mean by ½(1 − φ − φ), which is at most ½ in absolute value. With the factor J this costs at most ½|J(i,j,k)|. For all k together this is at most half of the largest sum that a ladder collects from |J(c,j,k)|. There are m − 1 such heights in every row j. So all these heights together cost at most (m − 1) · ½F(d).
+- If v = jm with 0 ≤ j ≤ M, then it is the lower height of a row of squares in B(i,j) and the upper height of one in B(i,j−1) (one of them is missing for j = 0 and j = M). The cost is ½[(1 − φ)J(i,j,k) − φJ(i,j−1,k)]. This is at most half of the largest of J(i,j,k), −J(i,j−1,k) and 0. So all these heights together cost at most ½K(d).
 
-So W̄₁ ≤ n² ∬ f(x, y, T/n − ax − by) dx dy + mU + U/4.
+In the other case, s₀ rounded down and s₁ up, the first bound is the same, and in the second one J and −J change places. But the largest sums do not change: put M − k for k, M − 1 − c for the column c, and M + Md − p for p. This turns a ladder into a ladder, and J into −J because f does not change under u → 1 − u and under w → 1 − w (so J(i,j,M−k) = −J(i,j,k)).
 
-**The other two types.** For W₂ use x and z as coordinates: y = (T − ax − z)/b. Again the coefficients of x and z are negative, so the half-planes D have the same form, and f has the same jumps in the direction y as in the direction z. The ratio of the two coefficients is again at most 1 if we name the axes in the right order. We get the same bound with the integral of f over this plane, but with respect to dx dz. On the plane dx dz = b dx dy. So the integral is b times the one above. In the same way W₃ gives the factor a.
+Together Step 1 costs at most (m − 1) · ½F(d) + ½K(d) = m · ½F(d) + ½(K − F)(d) with d = c/c₁.
 
-Together: weight ≤ n² G(a, b, T/n) + 3mU + 3U/4. ∎
+*Step 2: mean against area.* The area in the row is the integral of s from v₀ to v₀ + 1. If s changes its slope by σ at the height v₀ + x with 0 < x < 1, then the mean (s₀ + s₁)/2 is larger than the integral by σ x(1 − x)/2 because of this change. For column i the slope changes by +c₂/c₁ where the end eₖ(v) reaches the wall u = im, and by −c₂/c₁ where it reaches the wall u = (i+1)m. So at the wall u = im the columns i and i − 1 together cost
+
+(c₂/c₁) · x(1 − x)/2 · [J(i,j,k) − J(i−1,j,k)] ≤ ⅛ · max(J(i,j,k) − J(i−1,j,k), 0),
+
+because c₂ < c₁. Here j is the row of blocks in which this happens. For a fixed wall i the end eₖ(v) reaches the wall at the height v = (T − ckm − c₁im)/c₂. Divided by m, these heights are again the steps of a ladder, now with d = c/c₂. So Step 2 costs at most ⅛H(c/c₂).
+
+So W̄ ≤ 𝓘 + m · ½F(c/c₁) + ½(K − F)(c/c₁) + ⅛H(c/c₂) for each type.
+
+**The sum of the three types.** On the plane, du dv = c dx dy. So the three integrals 𝓘 together are (1 + a + b) n² ∬ f(x, y, T/n − ax − by) dx dy = n² G(a, b, T/n). The table above shows the numbers c/c₁ and c/c₂. For c/c₂ two of them are larger than 1 and one is smaller. So the errors add up to at most mE₁ + E₀. Together: weight ≤ n² G(a, b, T/n) + mE₁ + E₀. ∎
 
 ## 2. From one inequality to the theorem
 
@@ -77,7 +120,7 @@ Suppose that for some θ > 0
 
 **(∗)** G(a,b,t) ≤ L for all 0 < a, b < 1 and all t, where L = I/θ.
 
-Let n be a multiple of M, and let P planes cut all cells. All cells together have the weight n³ I. By Lemma 1, n³ I ≤ P · (n² L + 3nU/M + 3U/4). With A = 3U/(ML) and B = 3U/(4L) this gives
+Let n be a multiple of M, and let P planes cut all cells. All cells together have the weight n³ I. By Lemma 1, n³ I ≤ P · (n² L + nE₁/M + E₀). With A = E₁/(ML) and B = E₀/L this gives
 
 P ≥ θn / (1 + A/n + B/n²) ≥ θ(n − A). (2)
 
@@ -89,12 +132,12 @@ For any n ≥ M, let n₀ be the largest multiple of M with n₀ ≤ n. Planes t
 
 `check.py` computes these numbers with exact fractions:
 
-| file | M | θ | I | L = I/θ | U | A | B | C |
-|---|---|---|---|---|---|---|---|---|
-| weights-32.txt | 32 | 0.6055 | 0.6057483 | 1.0004100 | 1161.9100 | 108.8844 | 871.0753 | 84.70001… |
-| weights-8.txt | 8 | 0.5825 | 0.5837079 | 1.0020736 | 34.6217 | 12.9563 | 25.9125 | 11.62452… |
+| file | M | θ | I | L = I/θ | E₁ | E₀ | A | B | C |
+|---|---|---|---|---|---|---|---|---|---|
+| weights-32.txt | 32 | 0.6055 | 0.6057483 | 1.0004100 | 902.6016 | 126.7173 | 28.1947 | 126.6654 | 35.84241… |
+| weights-8.txt | 8 | 0.5825 | 0.5837079 | 1.0020736 | 55.1603 | 10.8482 | 6.8808 | 10.8258 | 8.08555… |
 
-The decimals in this table are cut off or rounded. The theorem uses 85 and 12, which are larger than the exact values of C. So the theorem follows if (∗) holds for the two files with θ = 0.6055 and θ = 0.5825. The first bound in (2), rounded up, is stronger for a single n: P(1000) ≥ 576 and P(10000) ≥ 5981.
+The decimals in this table are rounded, only those of C are cut off. The theorem uses 36 and 9, which are larger than the exact values of C. So the theorem follows if (∗) holds for the two files with θ = 0.6055 and θ = 0.5825. For a single n ≥ M the first bound in (2) is stronger. It holds for multiples of M, so use it for n₀ and then P(n) ≥ P(n₀). With `weights-32.txt`, n₀ = 992 gives P(1000) ≥ 584 and n₀ = 9984 gives P(10000) ≥ 6029, both rounded up.
 
 ## 3. The inequality (∗) for all planes at once
 
@@ -132,7 +175,7 @@ Let q = Mt − ia − jb − k. This is M times the height of the plane over the
 
 (b + δ₂)/(1 + a + δ₁ + b + δ₂) ≥ ((b + δ₂)S − be − 2r²)/S² = K/S², where K is linear up to a constant.
 
-So it is enough that H ≤ 2M²L · K/S² on the box. The left side is convex and the right side is linear up to a constant. So it is enough to check it at the 8 corners. The program rounds the numbers at the corners up. This is safe, because a rounded number that is small enough shows that the exact one is small enough, too.
+So it is enough that H ≤ 2M²L · K/S² on the box. The left side is convex and the right side is linear up to a constant. So it is enough to check it at the 8 corners. The program rounds single terms of H up, so it gets a number that is at least H. This is safe, because if this number is small enough, H is small enough, too.
 
 *`second/main.go`.* For every term it takes a λ that is a multiple of 1/1024 near the best one for the centre, and the linear function ψ₀ = 2λq − λ²a. For D < 0 it uses D·ψ ≤ D·ψ₀. Only for D > 0 a rest is needed: D·ψ ≤ D·ψ₀ + D·R, where R is the largest value of ψ − ψ₀ on the box or a larger number. As ψ − ψ₀ is convex, its largest value is at one of the 8 corners of the box, where the program computes it and rounds it up. (If q ≥ a on the whole box, then ψ = ψ₀ with λ = 1 and R = 0.) So 2M²N ≤ V + δ₁V₁ + δ₂V₂ + δ₃V₃ on the box, where V contains the rests D·R. (If a side of the box has the length 1 in the units of the program, the centre is rounded down and the r of this side is 1. Then the numbers with |δ| ≤ r cover more than the box, which is safe. The two runs below never reached such a box.) With L′ = 2M²L, and because 1 + a′ + b′ > 0,
 
@@ -142,6 +185,14 @@ So it is enough that H ≤ 2M²L · K/S² on the box. The left side is convex an
 If this is at most 0, then (∗) holds for all planes of the box with b′ > 0.
 
 **The search.** Both programs start with 32 × 32 × 48 closed boxes, which cover 0 ≤ a, b ≤ 1 and 0 ≤ t ≤ 3/2 and so the set K. A box is dropped only if its smallest a is larger than its largest b, or twice its smallest t is larger than 1 plus its largest a and b, or its largest a and b have a sum less than 1/M. Then the closed box contains no point of K, not even at its edge. The inequality is tried for every other box. If it fails, the box is divided: `bound.cpp` makes 8 cubes of half the side, `second/main.go` cuts the longest side in half. The parts are closed and cover the box. If a box of the smallest size fails, the program stops with `NOT PROVED`. This alone does not show that the claim is false. If a small cube fails (half side at most 64 units), `bound.cpp` also tests the plane at its centre. It names this plane only if the claim is false there even after all rounding is taken into account. At the end both programs compare the number of boxes with the number of divisions. If no box is left, (∗) is proved on K.
+
+**The last inequality in the programs.** This is what the two programs compare in the end, with whole numbers only. Names in `this font` are the numbers in the programs. `P` is 2¹⁸, the claim θ is `num/den`, and `total` is the sum of the M³ weights in the file, without the number M at its beginning. So I = `total`/(2²⁰M³) and 2M²L = 2·`total`·`den`/(2²⁰·M·`num`). The numbers a, b, t, S and the δ are stored times `P`, and D is stored times 2²⁰.
+- `bound.cpp`: `K` is `P`²K, and `upper` is 2²⁰·`P`·H at a corner, or a little more, because single terms are rounded up. So H ≤ 2M²L · K/S² follows from
+
+  `upper · M · num · S² ≤ 2 · P · den · total · K`, where `K = (B + db) · S − B · (da + db) − 2r²`.
+- `second/main.go`: let `h` = 1024. `V` is h² · 2²⁰ · `P` · V, and `Ca`, `Cb`, `Ct` are V₁, V₂, V₃ times h² · 2²⁰. With `left` = M · `num` and `right` = 2 · `P` · `den` · `total` · h², the right side of the inequality for a box is at most 0 exactly if
+
+  `left · (S·V + |S·Ct|·rt + |S·Ca + V|·ra + (ra + rb)·(|Ct|·rt + |Ca|·ra + |Cb|·rb)) + |left·(S·Cb + V) − right|·rb ≤ right · b`.
 
 **Whole numbers.** The programs do not use floating-point numbers. The numbers a, b, t are multiples of 2⁻¹⁸, and the weights and D are multiples of 2⁻²⁰. The claim θ is a fraction of two integers. Both sides of each inequality are multiplied by the denominators. Some divisions are not exact: the ones for q²/a, and in `bound.cpp` the ones for the linear functions. They are always rounded in the safe direction, so the programs compute upper bounds and not exact values. In `second/main.go` also λ is rounded, up or down, but every λ between 0 and 1 is allowed.
 
@@ -166,7 +217,7 @@ This proves (∗) for both files, and the theorem. ∎
 
 **How far do these two tables go?** Not further than 0.60556 and 0.58262. Two planes show it, with exact values: for `weights-32.txt`, G = 772001787/771751936 at a = 0, b = 1/23, t = 15/368 (a limit of planes with a > 0), so I/G < 0.605553. For `weights-8.txt`, G(0.0477, 0.1259, 0.1674) = 11216012093172569/11194932920320000, so I/G < 0.582611. These are upper bounds. The exact limits of the two tables could be a little lower, but not below 0.6055 and 0.5825.
 
-**How far does the method go?** Other tables could give a little more. In numerical searches (not proofs) the best values seem to approach a number near 0.61. A rigorous limit is 2 − √2 · log(1 + √2) = 0.7535…: add up f along x. This gives a weight g(y,z) on the unit square with the same integral I. After reflections and an exchange of y and z, the weight that g gives to a line, with the measure |dy| + |dz|, is G(0,b,t) with 0 ≤ b ≤ 1. This is at most S, because it is a limit of values G(a′,b′,t) with 0 < a′, b′ < 1. (The walls have area 0 on these planes. The only exception is a horizontal line on a wall, and there g is 0.) Varga proved (Theorem 1.1 of the preprint [hexagon:2612.08161](https://hexagonmath.org/2612.08161v1), December 2026) that for every weight on the square the integral is at most 0.7535… times the largest weight of a line. So this method alone cannot reach the upper bound n − 1. This says nothing about the true value of P(n).
+**How far does the method go?** Other tables could give a little more. In numerical searches (not proofs) the best values seem to approach a number near 0.61. A rigorous limit is 2 − √2 · log(1 + √2) = 0.7535…: add up f along x. This gives a weight g(y,z) on the unit square with the same integral I. After reflections and an exchange of y and z, the weight that g gives to a line, with the measure |dy| + |dz|, is G(0,b,t) with 0 ≤ b ≤ 1. This is at most S, because it is a limit of values G(a′,b′,t) with 0 < a′, b′ < 1. (The walls have area 0 on these planes. The only exception is a horizontal line on a wall, and there g is 0.) Varga proved (Theorem 1.1 of the preprint [hexagon:2612.08161](https://hexagonmath.org/2612.08161v1), December 2026) that for every weight on the square the integral is at most 0.7535… times the supremum of the weights of all lines. So this method alone cannot reach the upper bound n − 1. This says nothing about the true value of P(n).
 
 **A small improvement of the old bound.** This is a short addition, not a statement from the older papers. P(n) > n/2, so P(n) ≥ ⌊n/2⌋ + 1. Write each plane as u·x = t with |u₁| + |u₂| + |u₃| = 1. For each cell choose one plane that cuts it. If this plane cuts the cell with centre c, then |u·c − t| < 1/2. There are finitely many cells, so |u·x − t| ≤ 1 − ε holds for all points x of the cell with one ε > 0 for all cells. So the planks |u·x − t| ≤ 1 − ε cover the cube, and the numbers u·x take values in an interval of length n on the cube. By Ball's theorem 2(1 − ε)P(n)/n ≥ 1.
 
