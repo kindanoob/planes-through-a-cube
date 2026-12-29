@@ -16,12 +16,14 @@ lake exe cache get
 lake build
 ```
 
+On Windows, use a folder with a short path, for example `C:\cube`. Otherwise the build can fail, because some file names get longer than 260 characters.
+
 The first command downloads the finished Mathlib. The second one takes about five minutes on a computer with 4 cores. Most of that is one search over about 5.9 million boxes. At the end it lists the axioms:
 
 - for the first limit, `P_1000` and `P_10000`: `propext`, `Classical.choice`, `Quot.sound` and `Cube.check32._native.native_decide.ax_1_1`,
 - for the second limit: the same three and `Cube.check8._native.native_decide.ax_1_1`.
 
-The first three are the usual ones. The last one says that a finite check ran as a compiled program. So for this one step you trust Lean's compiler too, not only its small kernel. Everything else is checked by the kernel, also the proof that the search covers all planes.
+The first three are the usual ones. The last one says that a finite check ran as a compiled program. So for this one step you trust Lean's compiler, the C compiler that it uses and Lean's runtime library, not only its small kernel. Everything else is checked by the kernel, also the proof that the search covers all planes.
 
 ## What to read
 
@@ -29,7 +31,7 @@ To know what is proved, you only need `PlanesThroughCube/Statement.lean` and the
 
 | Lean | In plain words |
 |---|---|
-| `structure Plane`: `a b c t : ℝ`, `ne` | the plane ax + by + cz = t, where a, b, c are real numbers and not all 0 |
+| `structure Plane`: `a b c t : ℝ`, `ne` | the plane ax + by + cz = t, where a, b, c are real numbers and not all 0. Multiples of the same equation count as different elements; this does not change the smallest number |
 | `p.Cuts i j k` | some point (x,y,z) of the plane has i < x < i+1, j < y < j+1, k < z < k+1, so the plane goes through the inside of the cell with lowest corner (i,j,k) |
 | `CutAll n planes` | every cell with i, j, k from 0 to n − 1 is cut by one of the planes |
 | `P n`: `sInf {K \| …}` | the smallest K such that some K planes cut every cell |

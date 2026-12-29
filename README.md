@@ -14,7 +14,7 @@ n − 1 cuts are enough if n is at least 3. Is it possible with far fewer? This 
 
 Before rounding up, the first limit is the better one from n = 1174 on, the second one below that. For every n from 121 on, the second one is better than the old limit, which is n/2 rounded down, plus 1. (The numbers 584 and 6,029 use a slightly sharper form of the first limit: formula (2) in PROOF.md for 992 and 9,984, the nearest multiples of 32 below.)
 
-Gergely Ambrus, Imre Bárány, Péter Frankl and Dániel Varga asked how many planes are needed in section 6 of [Piercing the chessboard](https://arxiv.org/abs/2111.09702) (2021, [published 2023](https://doi.org/10.1137/21M146048X)). For the number of cuts they state a limit of about 4/9 n for large n. But n/2 also follows from their paper, as explained below, so this is the limit to beat. In searches on 28 December 2026 I found no earlier limit for the cube of the form c·n with c larger than 1/2. A search cannot prove that there is none, so please tell me if you know one.
+In section 6 of [Piercing the chessboard](https://arxiv.org/abs/2111.09702) (2021, [published 2023](https://doi.org/10.1137/21M146048X)), Gergely Ambrus, Imre Bárány, Péter Frankl and Dániel Varga extend the question from the flat board to three and more dimensions: how few planes cut all small cubes? For the number of cuts they state a limit of about 4/9 n for large n. But n/2 also follows from their paper, as explained below, so this is the limit to beat. In searches on 28 December 2026 I found no earlier limit for the cube of the form c·n with c larger than 1/2. A search cannot prove that there is none, so please tell me if you know one.
 
 The result was found and proved with extensive help from AI (see [How AI was used](#how-ai-was-used)). It is a [written proof](PROOF.md) together with a computer calculation. Both limits are also [proved in Lean 4](lean/), a program that checks proofs. No mathematician has reviewed the work yet.
 
@@ -81,13 +81,15 @@ On Windows write `-o ../bound2.exe` and `.\bound2`. The last run takes about two
 
 ### 4. Both limits in Lean
 
-The folder `lean/` has a proof of both limits that [Lean 4](https://lean-lang.org/) checks completely. If you have Lean (install it with elan):
+The folder `lean/` has a proof of both limits that [Lean 4](https://lean-lang.org/) checks. One finite calculation for each limit runs as a compiled program (see below), and Lean's kernel checks everything else. If you have Lean (install it with elan):
 
 ```
 cd lean
 lake exe cache get
 lake build
 ```
+
+On Windows, use a folder with a short path, for example `C:\cube`. Otherwise the build can fail, because some file names get longer than 260 characters.
 
 What is proved in Lean, for the smallest number P(n) of planes that together cut every small cube:
 
@@ -101,17 +103,17 @@ What is proved in Lean, for the smallest number P(n) of planes that together cut
 
 **Not in Lean:** the older limits by other people, that more than n/2 cuts are needed for n below 110, that n − 1 cuts are enough, and the remarks on how far the two tables and the method can go.
 
-At the end Lean lists the axioms that the proofs use. For each limit, three of them are the usual ones. The fourth comes from `native_decide`: the search over boxes of planes (about 5.9 million for the first limit) and the finite sums for the rounding error run as a compiled program, so for this step you trust Lean's compiler, too. Lean's kernel checks everything else, also that the boxes cover all planes. [lean/README.md](lean/README.md) explains the statement line by line.
+At the end Lean lists the axioms that the proofs use. For each limit, three of them are the usual ones. The fourth comes from `native_decide`: the search over boxes of planes (about 5.9 million for the first limit) and the finite sums for the rounding error run as a compiled program, so for this step you also trust Lean's compiler, the C compiler that it uses and Lean's runtime library. Lean's kernel checks everything else, also that the boxes cover all planes. [lean/README.md](lean/README.md) explains the statement line by line.
 
 ## What was known before
 
 - **Bárány and Frankl** proved in [How (not) to cut your cheese](https://doi.org/10.1080/00029890.2021.1901463) (2021) that one plane cuts at most 9/4 n² + 2n + 1 small cubes. The paper asks how many lines cut all squares of a flat n × n board. Their paper [Cells in the box and a hyperplane](https://doi.org/10.4171/JEMS/1252) (2023) studies one plane in every dimension. The section of the cube behind the number 9/4 goes back to work on sections of cubes, see [Aliev](https://arxiv.org/abs/2004.00873).
 - **Tyler B. Hughes** ([hexagon:2612.00068](https://hexagonmath.org/2612.00068v1), December 2026) gives the exact number for one plane: ⌊(9n² + 4n − 17)/4⌋ for n ≥ 3, checked with the proof program Lean and not refereed yet. For the number of planes, simple counting still gives only about 4/9 n.
-- **The flat board** is older than these papers. In 1980 T. Keller posed the problem to show that n − 1 lines are enough for n ≥ 3, and asked whether n − 1 lines are necessary ([Problem E2862](https://doi.org/10.2307/2320798), *American Mathematical Monthly* 87, page 823). Eyal Ackerman and Rom Pinchasi (*Discrete Mathematics* 313, 2013) heard it from the student Lapid Harel, who asked it independently in 2012. They proved that exactly ⌈2n/3⌉ staircase walks are needed to cover the board. The squares that a line cuts lie on such a walk, so at least ⌈2n/3⌉ lines are needed, too. [Giedrius Alkauskas](https://arxiv.org/abs/2611.12329) (November 2026) tells this history and proves that n − 1 lines are needed if every slope is at most −1, or larger than 0 and at most 1.
+- **The flat board** is older than these papers. In 1980 T. Keller posed the problem to show that n − 1 lines are enough for n ≥ 3, and asked whether n − 1 lines are necessary ([Problem E2862](https://doi.org/10.2307/2320798), *American Mathematical Monthly* 87, page 823). Eyal Ackerman and Rom Pinchasi (*Discrete Mathematics* 313, 2013) heard it from the student Lapid Harel, who asked it independently in 2012. They proved that exactly ⌈2n/3⌉ staircase walks are needed to cover the board. The squares that a line cuts lie on such a walk, so at least ⌈2n/3⌉ lines are needed, too. [Giedrius Alkauskas](https://arxiv.org/abs/2611.12329) (November 2026) tells this history and proves that n − 1 lines are needed if each line has a slope in (−∞, −1] or in (0, 1]. Both kinds may occur together.
 - **Ambrus, Bárány, Frankl and Varga** ([Piercing the chessboard](https://arxiv.org/abs/2111.09702), 2021) proved for the flat board that at least 0.7n lines are needed if n is large, with a weighted count, and that n − 1 lines are enough for n ≥ 3. They conjecture that n − 1 lines are also necessary. In section 6 they turn to three and more dimensions. For cutting the cube they give a limit of about 4/9 n for large n. For touching they show that exactly ⌈n/2⌉ planes are needed, in every dimension. The limit ⌈n/2⌉ then also holds for cutting.
 - **Keith Ball** proved the plank theorem behind the limit n/2 (The plank problem for symmetric bodies, *Inventiones Mathematicae* 104, 1991).
 - **Matić and Radoičić** ([arXiv 2611.19816](https://arxiv.org/abs/2611.19816), November 2026) improved the flat board to about 0.752n for large n, with a computer (preprint, not refereed yet).
-- **Varga** ([hexagon:2612.08161](https://hexagonmath.org/2612.08161v1), 26 December 2026) improved it to about 0.75354n for large n, with a computer, and proved that weights alone cannot give more than 0.75355n there (preprint, not refereed yet). The same limit holds for this method on the cube.
+- **Varga** ([hexagon:2612.08161](https://hexagonmath.org/2612.08161v1), 26 December 2026) improved it to about 0.75354n for large n, with a computer, and proved that weights alone cannot give more than 0.75355n there (preprint, not refereed yet). The same limit then holds for this method on the cube (PROOF.md, Section 4).
 
 New here, as far as I know, are the weighted count for the cube with explicit numbers for the error, the limits 0.6055n − 36 and 0.5825n − 9, and the calculation that covers all planes. Weighted counting itself is not new.
 
@@ -119,7 +121,7 @@ New here, as far as I know, are the weighted count for the cube with explicit nu
 
 - **No mathematician has reviewed the proof.** The first thing to check is that the statement in `lean/PlanesThroughCube/Statement.lean` says what it should. If you read the written proof instead, start with Lemma 1 in PROOF.md and with whether the programs do what Section 3 says.
 - **It is a proof by computer.** The programs check the table of points that you give them. The two programs bound a box in different ways, but they use the same points and the same formula for the weight of a plane. AI wrote both. The Lean proof does not depend on these two programs.
-- **The question is not settled.** The true number may be close to n, but I know of no proof. This method gives perhaps 0.61n with more blocks (an estimate), and never more than 0.7536n. That is a limit for the method, not for the number of cuts.
+- **The question is not settled.** The true number may be close to n, but I know of no proof. This method gives perhaps 0.61n with more blocks (an estimate), and never more than 0.7536n, if a theorem in Varga's preprint is right (see PROOF.md, Section 4). That is a limit for the method, not for the number of cuts.
 
 ## Files
 
@@ -138,7 +140,7 @@ New here, as far as I know, are the weighted count for the cube with explicit nu
 
 ## Credits
 
-- **Gergely Ambrus, Imre Bárány, Péter Frankl and Dániel Varga** asked the question for the cube, found the exact number for touching in every dimension, which gives the limit n/2, and used weights on the flat board.
+- **Gergely Ambrus, Imre Bárány, Péter Frankl and Dániel Varga** raised the question for the cube, found the exact number for touching in every dimension, which gives the limit n/2, and used weights on the flat board.
 - **Imre Bárány and Péter Frankl** worked out how one plane cuts the small cubes. **Keith Ball** proved the plank theorem.
 - **Ivan Matić, Radoš Radoičić and Dániel Varga** developed the weighted count on the flat board further, and Varga showed almost exactly how far it can go.
 
@@ -150,11 +152,13 @@ This repository was developed under my direction with extensive assistance from 
 - **OpenAI Codex** contributed the exact count, which improved our first limit 0.605n − 162 to 0.6055n − 85, the method of `bound.cpp`, the remark P(n) > n/2 and the limits of the method. It also had the idea for a smaller error, which Claude worked out and which gave 0.6055n − 36. Codex checked the proof several times and proved the inequality for all planes again with its own program. The points it found are corrected.
 - **I** chose the problem, directed the work, asked for a better limit and for the Lean proof, ran the checks by Codex, and decided what to publish.
 
+A further check of version 1.4 by Claude, in a separate session, with its own programs and a Lean build, found no error in the proof, and its points on the wording are taken into account.
+
 I reviewed the formal problem statement, the code and the text, and I take full responsibility for this repository.
 
 What is checked by machine:
 
-- `lake build` checks the proof of both limits, and of P(1000) ≥ 584 and P(10000) ≥ 6029, in Lean 4. For the search over boxes of planes and the finite sums for the rounding error, it relies on Lean's compiler (one `native_decide` axiom for each limit). Lean's kernel checks everything else.
+- `lake build` checks the proof of both limits, and of P(1000) ≥ 584 and P(10000) ≥ 6029, in Lean 4. For the search over boxes of planes and the finite sums for the rounding error, it relies on Lean's compiler, the C compiler that it uses and Lean's runtime library (one `native_decide` axiom for each limit). Lean's kernel checks everything else.
 - `check.py` computes the constants of the written proof with exact fractions and tests some of its steps with samples. `bound.cpp` and `second/main.go` check the inequality for all planes.
 
 No mathematician has reviewed it yet.
