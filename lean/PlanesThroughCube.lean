@@ -61,8 +61,34 @@ theorem P_gt_half (n : ℕ) (hn : 110 ≤ n) : (n : ℝ) / 2 < P n := by
   have : (110 : ℝ) ≤ n := by exact_mod_cast hn
   linarith
 
+/-- The planes for `n` also cut the cube with `T.M * m` cells on each side, so the exact form of the limit can be used there. -/
+theorem P_ge_multiple {T : Table} {num E Z m n K : ℕ} (H : Checked T num E Z) (hm : 0 < m) (hn : T.M * m ≤ n)
+    (hK : (K : ℝ) * lim T num E Z m < 2 * (m ^ 3 * T.total)) (hl : 0 ≤ lim T num E Z m) : K < P n := by
+  obtain ⟨planes, hc, h⟩ := P_spec n
+  have c := count_multiple H hm (planes := planes)
+    (fun i hi j hj k hk => h i (by omega) j (by omega) k (by omega))
+  rw [hc] at c
+  by_contra hh
+  have h1 : (P n : ℝ) ≤ K := by exact_mod_cast not_lt.1 hh
+  have := mul_le_mul_of_nonneg_right h1 hl
+  linarith
+
+/-- The number for `n = 1000` in the table of `README.md`. -/
+theorem P_1000 : 584 ≤ P 1000 := by
+  obtain ⟨H, hM, ht⟩ := checked check32 (by norm_num) (by norm_num)
+  exact P_ge_multiple (m := 31) (K := 583) H (by norm_num) (by rw [hM]; norm_num)
+    (by unfold lim; rw [hM, ht]; norm_num) (by unfold lim; rw [hM, ht]; norm_num)
+
+/-- The number for `n = 10000` in the table of `README.md`. -/
+theorem P_10000 : 6029 ≤ P 10000 := by
+  obtain ⟨H, hM, ht⟩ := checked check32 (by norm_num) (by norm_num)
+  exact P_ge_multiple (m := 312) (K := 6028) H (by norm_num) (by rw [hM]; norm_num)
+    (by unfold lim; rw [hM, ht]; norm_num) (by unfold lim; rw [hM, ht]; norm_num)
+
 end Cube
 
 #print axioms Cube.P_ge
 #print axioms Cube.P_ge'
 #print axioms Cube.P_le
+#print axioms Cube.P_1000
+#print axioms Cube.P_10000
