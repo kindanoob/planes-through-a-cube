@@ -154,7 +154,7 @@ This repository was developed under my direction with extensive assistance from 
 
 A further check of version 1.4 by Claude, in a separate session, with its own programs and a Lean build, found no error in the proof, and its points on the wording are taken into account.
 
-I reviewed the formal problem statement, the code and the text, and I take full responsibility for this repository.
+I read the formal problem statement and the proof, ran `check.py` and looked through the code. I did not verify every step of the proof myself. I take full responsibility for this repository.
 
 What is checked by machine:
 
